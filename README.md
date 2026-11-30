@@ -82,4 +82,150 @@ JobConnect/
 
 ## 7. Installation and Setup
 
-###
+### Prerequisites
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/khushikashyap29/JobConnect.git
+cd JobConnect
+```
+
+### Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Start the backend:
+
+```bash
+node server.js
+```
+
+Backend runs at `http://localhost:5000`.
+
+### Frontend Setup
+
+Open another terminal:
+
+```bash
+cd JobConnect/frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually `http://localhost:5173`.
+
+## 8. API Documentation
+
+Base URL: `http://localhost:5000`
+
+### Authentication APIs
+
+| Method | Endpoint | Purpose | Authentication |
+|---|---|---|---|
+| POST | `/api/auth/register` | Register a user | No |
+| POST | `/api/auth/login` | Log in a user | No |
+
+### Job APIs
+
+| Method | Endpoint | Purpose | Authentication |
+|---|---|---|---|
+| GET | `/api/jobs` | View all jobs | No |
+| POST | `/api/jobs` | Create a job | Recruiter JWT |
+
+### Application APIs
+
+| Method | Endpoint | Purpose | Authentication |
+|---|---|---|---|
+| POST | `/api/applications/:jobId` | Apply for a job | JWT |
+| GET | `/api/applications/my-applications` | View personal applications | JWT |
+
+### Authentication Header
+
+Protected APIs require:
+
+```text
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+### Example Registration Request
+
+```json
+{
+  "name": "Student Name",
+  "email": "student@example.com",
+  "password": "yourpassword",
+  "role": "student"
+}
+```
+
+### Example Login Request
+
+```json
+{
+  "email": "student@example.com",
+  "password": "yourpassword"
+}
+```
+
+### Example Job Creation Request
+
+```json
+{
+  "title": "Web Developer Intern",
+  "company": "Tech Solutions",
+  "location": "Gurgaon",
+  "jobType": "Internship",
+  "salary": "10000",
+  "description": "Work on frontend web development projects",
+  "requirements": ["HTML", "CSS", "JavaScript", "React"]
+}
+```
+
+### Example Job Application Request
+
+```json
+{
+  "fullName": "Student Name",
+  "email": "student@example.com",
+  "phone": "9876543210",
+  "resumeLink": "https://example.com/resume",
+  "coverLetter": "I am interested in this opportunity."
+}
+```
+
+## 9. Security Features
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API routes.
+- Recruiter-only job creation.
+- Duplicate job applications prevented.
+- Environment variables used for sensitive configuration.
+
+## 10. Future Enhancements
+- Admin dashboard and management tools.
+- Resume file uploads.
+- Recruiter applicant management.
+- Email notifications.
+- Advanced job recommendations.
+- Improved analytics and reporting.
+
+## 11. Author
+Developed as a Web Development 3 Full-Stack Capstone Project.
+
+**Project Name:** JobConnect  
+**GitHub:** https://github.com/khushikashyap29/JobConnect
